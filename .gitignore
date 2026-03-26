@@ -1,0 +1,11 @@
+
+node_modules
+dist
+.vscode/
+.editorconfig
+.prettierrc.json
+
+/cypress/videos/
+/cypress/screenshots/
+vite.config.js.timestamp-*
+vite.config.ts.timestamp-*
