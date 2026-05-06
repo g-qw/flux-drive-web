@@ -1,1 +1,1 @@
-scp -r .\dist\ root@192.168.64.1:/root/Public/mcs/cloud-storage-cluster/nginx/
+scp -r .\dist\ root@192.168.64.1:/root/Public/flux-drive/docker/nginx/

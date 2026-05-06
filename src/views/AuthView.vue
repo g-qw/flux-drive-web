@@ -29,7 +29,7 @@ const isLogin = computed(() => route.name === 'login');
   display: flex;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: linear-gradient(180deg, #e0f2fe 0%, #f0f9ff 50%, #ffffff 100%);
   padding: 20px;
 }
 .auth-card {
@@ -37,7 +37,7 @@ const isLogin = computed(() => route.name === 'login');
   width: 100%;
   max-width: 400px;
   border-radius: 16px;
-  box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+  box-shadow: 0 8px 16px rgba(0,0,0,0.15);
   padding: 40px;
 }
 .auth-header { text-align: center; margin-bottom: 30px; }

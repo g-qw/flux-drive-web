@@ -91,7 +91,7 @@ const STYLES = `
     .toast-success {
         background: linear-gradient(135deg, rgba(236, 253, 245, 0.95) 0%, rgba(209, 250, 229, 0.95) 100%);
         border-left: 4px solid #10b981;
-        color: #065f46;
+        color: #167e60;
     }
 
     .toast-success .toast-indicator {
@@ -123,7 +123,7 @@ const STYLES = `
     }
 
     .toast-warning .toast-indicator {
-        color: #f59e0b;
+        color: #b9790a;
         font-weight: 700;
         font-size: 13px;
         letter-spacing: 0.5px;
@@ -241,9 +241,9 @@ const STYLES = `
 // 类型配置
 const TYPES = {
     success: { class: 'toast-success', indicator: 'SUCCESS', title: '成功' },
-    error:   { class: 'toast-error',   indicator: 'ERROR',   title: '错误' },
+    error: { class: 'toast-error', indicator: 'ERROR', title: '错误' },
     warning: { class: 'toast-warning', indicator: 'WARNING', title: '警告' },
-    info:    { class: 'toast-info',    indicator: 'INFO',    title: '提示' }
+    info: { class: 'toast-info', indicator: 'INFO', title: '提示' }
 };
 
 // 队列管理
@@ -274,13 +274,13 @@ function getContainer() {
 function createToast(type, message, options) {
     const typeConfig = TYPES[type] || TYPES.info;
     const duration = options.duration || CONFIG.duration;
-    
+
     const toast = document.createElement('div');
     toast.className = `toast-notification ${typeConfig.class}`;
-    
+
     const indicator = options.indicator || typeConfig.indicator;
     const title = options.title || typeConfig.title;
-    
+
     toast.innerHTML = `
         <div class="toast-indicator">[${indicator}]</div>
         <div class="toast-content">
@@ -293,7 +293,7 @@ function createToast(type, message, options) {
 
     // 关闭按钮事件
     const closeBtn = toast.querySelector('.toast-close');
-    closeBtn.addEventListener('click', function() {
+    closeBtn.addEventListener('click', function () {
         dismiss(toast);
     });
 
@@ -303,27 +303,27 @@ function createToast(type, message, options) {
         let startTime = Date.now();
         let timerId = null;
 
-        const pauseTimer = function() {
+        const pauseTimer = function () {
             remainingTime -= Date.now() - startTime;
             clearTimeout(timerId);
         };
 
-        const resumeTimer = function() {
+        const resumeTimer = function () {
             startTime = Date.now();
-            timerId = setTimeout(function() {
+            timerId = setTimeout(function () {
                 dismiss(toast);
             }, remainingTime);
         };
 
         toast.addEventListener('mouseenter', pauseTimer);
         toast.addEventListener('mouseleave', resumeTimer);
-        
+
         // 保存timerId以便清理
-        toast._timerId = setTimeout(function() {
+        toast._timerId = setTimeout(function () {
             dismiss(toast);
         }, duration);
     } else {
-        toast._timerId = setTimeout(function() {
+        toast._timerId = setTimeout(function () {
             dismiss(toast);
         }, duration);
     }
@@ -342,8 +342,8 @@ function escapeHtml(text) {
 function show(type, message, options) {
     options = options || {};
     injectStyles();
-    
-    return new Promise(function(resolve) {
+
+    return new Promise(function (resolve) {
         const task = {
             type: type,
             message: message,
@@ -364,16 +364,16 @@ function show(type, message, options) {
 // 渲染弹窗
 function render(task) {
     const toast = createToast(task.type, task.message, task.options);
-    
+
     getContainer().appendChild(toast);
 
     // 触发动画
-    requestAnimationFrame(function() {
+    requestAnimationFrame(function () {
         toast.classList.add('show');
     });
 
     // 清理函数
-    toast._cleanup = function() {
+    toast._cleanup = function () {
         clearTimeout(toast._timerId);
         if (toast.parentNode) {
             toast.parentNode.removeChild(toast);
@@ -388,11 +388,11 @@ function render(task) {
 function dismiss(toast) {
     if (toast._isDismissing) return;
     toast._isDismissing = true;
-    
+
     toast.classList.remove('show');
     toast.classList.add('hide');
-    
-    setTimeout(function() {
+
+    setTimeout(function () {
         toast._cleanup();
     }, CONFIG.animationDuration);
 }
@@ -428,10 +428,10 @@ function clear() {
 
 // 暴露的API
 const Toast = {
-    success: function(msg, opts) { return show('success', msg, opts); },
-    error: function(msg, opts) { return show('error', msg, opts); },
-    warning: function(msg, opts) { return show('warning', msg, opts); },
-    info: function(msg, opts) { return show('info', msg, opts); },
+    success: function (msg, opts) { return show('success', msg, opts); },
+    error: function (msg, opts) { return show('error', msg, opts); },
+    warning: function (msg, opts) { return show('warning', msg, opts); },
+    info: function (msg, opts) { return show('info', msg, opts); },
     config: configure,
     clear: clear
 };

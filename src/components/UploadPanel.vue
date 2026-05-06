@@ -83,7 +83,6 @@
 
 <script setup>
 import { ref, nextTick } from 'vue';
-import { storeToRefs } from 'pinia';
 import { storageApi } from '@/api/api';
 import { Toast } from '@/utils/toast';
 import { fileIconMap } from '@/store/fileTypeMap';
@@ -101,7 +100,6 @@ const props = defineProps({
 const settingStore = useSettingStore();
 
 // 上传配置
-const { uploadConcurrency, uploadChunkSize } = storeToRefs(settingStore);
 const LARGE_FILE_THRESHOLD = 100 * 1024 * 1024; // 100MB 阈值
 
 const uploadCardRef = ref(null);
@@ -245,7 +243,8 @@ const performBatchUpload = async (smallFileItems) => {
  */
 const performMultipartUpload = async (fileItem) => {
     const file = fileItem.raw;
-    const totalChunks = Math.ceil(file.size / uploadChunkSize);
+    const chunkSize = settingStore.uploadChunkSize;
+    const totalChunks = Math.ceil(file.size / chunkSize);
 
     // 初始化上传任务
     const resp = await storageApi.initMultipartUpload(
@@ -267,8 +266,8 @@ const performMultipartUpload = async (fileItem) => {
             const i = queue.shift();
             if (i === undefined) break;
 
-            const start = i * uploadChunkSize;
-            const end = Math.min(file.size, start + uploadChunkSize);
+            const start = i * chunkSize;
+            const end = Math.min(file.size, start + chunkSize);
             const chunk = file.slice(start, end);
 
             try {
@@ -289,7 +288,7 @@ const performMultipartUpload = async (fileItem) => {
 
     // 根据并发度启动多个 Worker
     // 这会同时开启 CONCURRENCY 个“管道”去消耗队列
-    const workers = Array.from({ length: uploadConcurrency }, uploadWorker);
+    const workers = Array.from({ length: settingStore.uploadConcurrency }, uploadWorker);
 
     try {
         // 等待所有管道执行完毕
