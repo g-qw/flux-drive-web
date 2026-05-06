@@ -3,7 +3,7 @@ import Toast from '@/utils/toast'
 import { tokenManager } from './token';
 
 const request = axios.create({
-    baseURL: import.meta.env.VITE_API_BASE_URL,
+    baseURL: "/api", // 相对路径，自动拼接当前域名
     withCredentials: true,
     timeout: 300000,
 });
@@ -33,11 +33,11 @@ request.interceptors.response.use(
         // 二进制文件下载
         const { responseType } = response.config;
         if (responseType === 'blob' || responseType === 'arraybuffer') {
-            return response; 
+            return response;
         }
 
         const { data } = response;
-        
+
         // 普通 JSON 响应处理
         if (data.code && data.code !== 200) {
             console.error(data);
@@ -49,14 +49,14 @@ request.interceptors.response.use(
             }
 
             return Promise.reject(new Error(data.msg));
-        } 
-        
+        }
+
         return data;
     },
     // HTTP 错误处理
     (error) => {
         Toast.error("网络异常，请稍后重试");
-        
+
         return Promise.reject(error);
     }
 );

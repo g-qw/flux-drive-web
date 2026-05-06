@@ -1,9 +1,8 @@
 import request from './request';
 
-const API_BASE_URL = 'http://127.0.0.1:75' // 后端的网关入口
-const API_USER_URL = `${API_BASE_URL}/api/v1/user` // 用户服务
-const API_STORAGE_URL = `${API_BASE_URL}/api/v1/storage` // 存储服务
-const API_FS_URL = `${API_BASE_URL}/api/v1/fs` // 文件系统服务
+const API_USER_URL = `/v1/user` // 用户服务
+const API_STORAGE_URL = `/v1/storage` // 存储服务
+const API_FS_URL = `/v1/fs` // 文件系统服务
 
 export const userApi = {
     // 发送邮箱验证码
@@ -84,20 +83,20 @@ export const storageApi = {
         queryParams.append('directoryId', directoryId);
 
         files.forEach(file => {
-        formData.append('files', file);
-        queryParams.append('fileSizes', file.size);
+            formData.append('files', file);
+            queryParams.append('fileSizes', file.size);
         });
 
         return request({
-        url: `${API_STORAGE_URL}/upload/files?${queryParams.toString()}`,
-        method: 'POST',
-        data: formData,
-        onUploadProgress: (progressEvent) => {
-            if (progressEvent.total && onProgress) {
-            const percentCompleted = Math.round((progressEvent.loaded * 100) / progressEvent.total);
-            onProgress(percentCompleted);
+            url: `${API_STORAGE_URL}/upload/files?${queryParams.toString()}`,
+            method: 'POST',
+            data: formData,
+            onUploadProgress: (progressEvent) => {
+                if (progressEvent.total && onProgress) {
+                    const percentCompleted = Math.round((progressEvent.loaded * 100) / progressEvent.total);
+                    onProgress(percentCompleted);
+                }
             }
-        }
         });
     },
 
@@ -214,7 +213,7 @@ export const storageApi = {
         return request({
             url: `${API_STORAGE_URL}/preview/covers`,
             method: 'POST',
-            data: {fileHashes},
+            data: { fileHashes },
         })
     },
 
@@ -227,7 +226,7 @@ export const storageApi = {
         return request({
             url: `${API_STORAGE_URL}/preview/files`,
             method: 'POST',
-            data: {fileIds}
+            data: { fileIds }
         })
     }
 }
@@ -245,14 +244,14 @@ export const fileApi = {
     queryFiles(pageable, specification) {
         // 构建查询参数
         const params = new URLSearchParams();
-        
+
         // 分页参数
         if (pageable?.page !== undefined) params.append('page', pageable.page);
         if (pageable?.size !== undefined) params.append('size', pageable.size);
         if (pageable?.sort) {
             pageable.sort.forEach(s => params.append('sort', s));
         }
-        
+
         // 查询条件参数
         if (specification) {
             Object.entries(specification).forEach(([key, value]) => {
@@ -288,13 +287,13 @@ export const fileApi = {
         const params = new URLSearchParams();
         params.append('page', page);
         params.append('size', size);
-        
+
         if (Array.isArray(sort)) {
             sort.forEach(s => params.append('sort', s));
         } else {
             params.append('sort', sort);
         }
-        
+
         return request({
             url: `${API_FS_URL}/file/type/${fileType}?${params.toString()}`,
             method: 'GET',
@@ -402,14 +401,14 @@ export const directoryApi = {
     // 分页查询目录
     queryDirectories(pageable, specification) {
         const params = new URLSearchParams();
-        
+
         // 分页参数
         if (pageable?.page !== undefined) params.append('page', pageable.page);
         if (pageable?.size !== undefined) params.append('size', pageable.size);
         if (pageable?.sort) {
             pageable.sort.forEach(s => params.append('sort', s));
         }
-        
+
         // 查询条件参数
         if (specification) {
             Object.entries(specification).forEach(([key, value]) => {

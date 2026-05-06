@@ -9,6 +9,9 @@ import path from 'path'
 
 // https://vite.dev/config/
 export default defineConfig({
+    server: {
+        port: 80,
+    },
     base: '/', //默认为根路径
     plugins: [
         vue(),
